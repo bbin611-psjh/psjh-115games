@@ -199,12 +199,12 @@ function initLookup(){
 
 /* ---------- 關卡 iPad ---------- */
 function initStation(){
- let token=load('stationToken'),busy=false,lastCode='',lastTime=0;
+ let token=load('stationToken'),busy=false,lastCode='',lastTime=0,names={};
  let stream=null,facing='user',timer=null;
  const video=$('st-video'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
  async function init(){
   if(token){try{const r=await api({action:'station_info',token});
-    if(r.ok){showRun(r.name);if(QS_G){history.replaceState(null,'',link('station'));scan(QS_G)}return}
+    if(r.ok){names=r.names||{};showRun(r.name);if(QS_G){history.replaceState(null,'',link('station'));scan(QS_G)}return}
     token=null;store('stationToken',null);
    }catch(e){showRun('');netFail();return}}
   try{const S=await api({action:'state'});
@@ -217,15 +217,18 @@ function initStation(){
  $('st-setbtn').onclick=async()=>{$('st-setbtn').disabled=true;
   try{const r=await api({action:'station_setup',station:$('st-sel').value,password:$('st-pw').value});
    if(!r.ok){$('st-smsg').className='msg err';$('st-smsg').textContent=r.msg}
-   else{token=r.token;store('stationToken',token);showRun(r.name)}
+   else{token=r.token;store('stationToken',token);names=r.names||{};showRun(r.name)}
   }catch(e){netFail()}$('st-setbtn').disabled=false};
- async function scan(c){c=String(c||'').trim();if(!c||busy)return;busy=true;$('st-code').value='';
-  $('st-result').innerHTML='<div class="msg info big">登記中…</div>';
+ async function scan(c,fromCam){c=String(c||'').trim();if(!c||busy)return;busy=true;$('st-code').value='';
+  if(fromCam)beep(660,.08);
+  const nm=names[c];
+  $('st-result').innerHTML=`<div class="msg info big">📷 ${nm?'讀到 '+esc(nm)+'，':''}登記中…</div>`;
+  window.scrollTo(0,$('st-result').offsetTop-80);
   try{const r=await api({action:'scan',token,code:c});
    if(r.reset){store('stationToken',null);location.replace(link('station'));return}
    if(!r.ok){$('st-result').innerHTML=`<div class="msg err big">${esc(r.msg)}</div>`}
    else{$('st-result').innerHTML=`<div class="msg ${r.new?'ok':'err'} big">${r.new?'🎉 ':''}${esc(r.msg)}</div>`+progressHTML(r.state,r.gi);
-    if(r.new)beep()}
+    if(r.new)beep(988,.2)}
   }catch(e){$('st-result').innerHTML='<div class="msg err big">連不上伺服器，請再掃一次</div>'}
   busy=false;lastTime=Date.now();
  }
@@ -236,32 +239,44 @@ function initStation(){
  async function startCam(){
   if(typeof jsQR==='undefined'){alert('QR 掃描工具載入失敗，請確認網路後重新整理。');return}
   stopCam();
-  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1280}},audio:false})}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1280},height:{ideal:960},frameRate:{ideal:30}},audio:false})}
   catch(e){alert('無法開啟相機。請到 iPad「設定 → Safari → 相機」改成「允許」，再重新整理。');return}
   video.srcObject=stream;await video.play().catch(()=>{});
   $('st-camwrap').classList.remove('hide');$('st-camwrap').classList.toggle('mirror',facing==='user');
   $('st-flip').classList.remove('hide');$('st-camon').textContent='重新開啟相機';
-  timer=setInterval(tick,250);
+  try{const t=stream.getVideoTracks()[0],c=t.getCapabilities&&t.getCapabilities();
+   if(c&&c.focusMode&&c.focusMode.includes('continuous'))t.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(()=>{})}catch(e){}
+  running=true;frame=0;requestAnimationFrame(loop);
  }
- function stopCam(){if(timer)clearInterval(timer);timer=null;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null}
+ let running=false,lastScan=0,frame=0;
+ function stopCam(){running=false;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null}
+ function loop(ts){
+  if(!running)return;
+  if(ts-lastScan>=90){lastScan=ts;try{tick()}catch(e){}}
+  requestAnimationFrame(loop);
+ }
+ // 輪流辨識：畫面中央放大（卡片拿遠也讀得到）與整個畫面（卡片拿很近）
  function tick(){
-  if(busy||video.readyState<2)return;
-  const w=480,h=Math.round(video.videoHeight*w/video.videoWidth)||360;
-  canvas.width=w;canvas.height=h;ctx.drawImage(video,0,0,w,h);
+  if(busy||video.readyState<2||!video.videoWidth)return;
+  const vw=video.videoWidth,vh=video.videoHeight;
+  let sx=0,sy=0,sw=vw,sh=vh,w=480;
+  if(frame++%3!==2){const side=Math.min(vw,vh)*0.75;sx=(vw-side)/2;sy=(vh-side)/2;sw=sh=side;w=560}
+  const h=Math.round(sh*w/sw);
+  canvas.width=w;canvas.height=h;ctx.drawImage(video,sx,sy,sw,sh,0,0,w,h);
   const q=jsQR(ctx.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'});
   if(!q||!q.data)return;
   let code=q.data.trim();
   try{const u=new URL(code);code=u.searchParams.get('g')||''}catch(e){}
   if(!code)return;
   if(code===lastCode&&Date.now()-lastTime<8000)return;   // 同一張卡 8 秒內不重複登記
-  lastCode=code;scan(code);
+  lastCode=code;scan(code,true);
  }
- $('st-camon').onclick=startCam;
+ $('st-camon').onclick=()=>{beep(1,.01);startCam()};
  $('st-flip').onclick=()=>{facing=facing==='user'?'environment':'user';startCam()};
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam()});
  let actx=null;
- function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();
-  o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.value=.15;o.start();o.stop(actx.currentTime+.18)}catch(e){}}
+ function beep(f,d){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();
+  o.frequency.value=f||880;o.connect(g);g.connect(actx.destination);g.gain.value=.15;o.start();o.stop(actx.currentTime+(d||.18))}catch(e){}}
  init();
 }
 
@@ -309,7 +324,7 @@ function initAdmin(){
   r.codes.forEach(g=>{const d=document.createElement('div');d.className='qc';
    d.innerHTML=`<div class="t">${esc(S.title)}</div><div class="nm">${esc(g.name)}</div><div class="q"></div><div class="c">代碼 ${esc(g.code)}</div>`;
    box.appendChild(d);
-   new QRCode(d.querySelector('.q'),{text:link(null,g.code),width:170,height:170,correctLevel:QRCode.CorrectLevel.M})});
+   new QRCode(d.querySelector('.q'),{text:link(null,g.code),width:210,height:210,correctLevel:QRCode.CorrectLevel.L})});
   setTimeout(()=>window.print(),400);
  };
  setInterval(async()=>{if(P&&!document.hidden){try{S=await api({action:'state'});render()}catch(e){}}},10000);
