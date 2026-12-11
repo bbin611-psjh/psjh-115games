@@ -26,39 +26,51 @@ input,select{font:inherit;font-size:20px;padding:10px 12px;border:2px solid #e9d
 .muted{color:#8a7560;font-size:15px}
 .msg{padding:12px 14px;border-radius:12px;margin-top:10px;font-weight:800;font-size:18px}
 .msg.ok{background:#e6f6ea;color:#1d7a3a}.msg.err{background:#fde8e8;color:#b42318}.msg.info{background:#fff1e0;color:#8a4b0f}
-.msg.big{font-size:30px;text-align:center;padding:22px}
 .big{font-size:46px;font-weight:800;color:#e8590c;line-height:1.1}
 .stats{display:flex;gap:12px;margin-bottom:14px}.stats .card{flex:1;text-align:center;margin:0}
-.stations{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
-.st{border-radius:12px;padding:12px;border:2px dashed #e3cfb8;color:#a8927b;font-weight:700}
+.stations{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.st{border-radius:12px;padding:10px;border:2px dashed #e3cfb8;color:#a8927b;font-weight:700;font-size:15px}
 .st.done{border:2px solid #2f9e44;background:#ebfbee;color:#1d6b30}
-.st .mark{font-size:22px}
 table{width:100%;border-collapse:collapse}
 th,td{padding:8px 6px;text-align:left;border-bottom:1px solid #f1e6d8}
 .me td{background:#fff1e0;font-weight:800}
+.gap td{text-align:center;color:#b9a48e;border:0;padding:2px}
 .hide{display:none!important}
-/* 相機 */
-.cam{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:4/3;max-height:46vh;margin:0 auto}
+/* 關卡 iPad */
+.flash{border-radius:16px;padding:22px 16px;text-align:center;font-weight:900;font-size:40px;margin-bottom:14px;line-height:1.25}
+.flash small{display:block;font-size:20px;font-weight:700;margin-top:6px}
+.flash.ok{background:#2f9e44;color:#fff}.flash.dup{background:#f59f00;color:#fff}.flash.err{background:#e03131;color:#fff}
+.flash.idle{background:#fff;color:#b9a48e;font-size:26px;box-shadow:0 2px 8px rgba(120,60,0,.08)}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:flex;justify-content:space-between;gap:8px;padding:9px 4px;border-bottom:1px solid #f1e6d8;font-size:17px}
+.log li .s{white-space:nowrap;font-weight:700}
+.s.wait{color:#a8927b}.s.ok{color:#1d7a3a}.s.dup{color:#b26b00}.s.err{color:#b42318}
+.cam{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:4/3;max-height:40vh;margin:0 auto}
 .cam video{width:100%;height:100%;object-fit:cover;display:block}
 .cam.mirror video{transform:scaleX(-1)}
-.cam .frame{position:absolute;inset:18%;border:4px solid rgba(255,255,255,.85);border-radius:18px;pointer-events:none}
+.cam .frame{position:absolute;inset:12%;border:4px solid rgba(255,255,255,.85);border-radius:18px;pointer-events:none}
+.pending{font-size:15px;color:#8a4b0f;text-align:center;margin-top:6px}
 /* 排行榜 */
 body.board{background:#2b1a0e;color:#fff}
-body.board main{max-width:1400px}
-.r{display:grid;grid-template-columns:90px 220px 1fr 120px;align-items:center;gap:14px;background:#3b2717;border-radius:14px;padding:10px 16px;margin-bottom:8px;font-size:24px}
-.rk{font-size:34px;font-weight:900;text-align:center}.g{font-weight:800}
-.dots{display:flex;gap:6px;flex-wrap:wrap}
-.dot{min-width:40px;height:40px;border-radius:10px;background:#55402e;display:flex;align-items:center;justify-content:center;font-size:16px;color:#a68b72;font-weight:700}
-.dot.on{background:#2f9e44;color:#fff}
-.n{font-size:34px;font-weight:900;color:#ffb066;text-align:right}
+body.board main{max-width:1600px}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(15,auto);grid-auto-flow:column;gap:0 18px}
+.r{display:grid;grid-template-columns:70px 1fr 110px;align-items:center;gap:10px;background:#3b2717;border-radius:12px;padding:8px 14px;margin-bottom:7px;font-size:24px}
+.rk{font-size:28px;font-weight:900;text-align:center}.g{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.n{font-size:30px;font-weight:900;color:#ffb066;text-align:right}
 .top1{background:linear-gradient(90deg,#a66a00,#3b2717)}.top2{background:linear-gradient(90deg,#6b6b6b,#3b2717)}.top3{background:linear-gradient(90deg,#7a4a24,#3b2717)}
-.legend{color:#d7c2ad;font-size:16px;margin:8px 0 14px}
+.bstat{display:flex;gap:24px;color:#d7c2ad;font-size:18px;margin:6px 0 14px;flex-wrap:wrap}
+.bstat b{color:#ffb066;font-size:26px}
 /* QR 列印 */
-#qr{display:none;grid-template-columns:repeat(3,1fr)}
-.qc{border:1px dashed #aaa;padding:16px;text-align:center;page-break-inside:avoid}
-.qc .t{font-size:13px;color:#555}.qc .nm{font-size:24px;font-weight:800;margin:6px 0}
-.qc .q{display:inline-block;margin:6px auto}.qc .c{font-size:18px;letter-spacing:2px}
-@media print{header,.noprint{display:none!important}#qr{display:grid!important}body{background:#fff}main{padding:0;max-width:none}}
+#qr{display:none}
+.qpage{height:272mm;display:flex;flex-direction:column;overflow:hidden;page-break-after:always;break-after:page}
+.qpage:last-child{page-break-after:auto;break-after:auto}
+.qh{font-size:20px;font-weight:800;text-align:center;margin:0 0 6px}
+.qgrid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr)}
+.qc{border:1px dashed #aaa;padding:6px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.qc .nm{font-size:24px;font-weight:900;margin:2px 0}
+.qc .q{display:inline-block;margin:2px auto}.qc .c{font-size:15px;letter-spacing:1px}
+@page{size:A4;margin:10mm}
+@media print{header,.noprint{display:none!important}#qr{display:block!important}body{background:#fff}main{padding:0;max-width:none}}
 </style>
 </head>
 <body>
@@ -71,7 +83,7 @@ body.board main{max-width:1400px}
 <section id="p-lookup" class="hide">
  <div class="card" id="lk-ask">
   <h2>輸入組別代碼</h2>
-  <div class="row"><input id="lk-code" inputmode="numeric" autocomplete="off" placeholder="例如 1150101">
+  <div class="row"><input id="lk-code" inputmode="numeric" autocomplete="off" placeholder="例如 101-01 或 10101">
   <button id="lk-btn">查詢</button></div><div id="lk-msg"></div>
  </div>
  <div id="lk-view" class="hide">
@@ -91,29 +103,28 @@ body.board main{max-width:1400px}
   <div style="margin-top:12px"><button id="st-setbtn">完成設定</button></div><div id="st-smsg"></div>
  </div>
  <div id="st-run" class="hide">
-  <div class="card" style="text-align:center">
-   <div class="muted">本站</div><div id="st-name" class="big" style="font-size:40px"></div>
-  </div>
+  <div id="st-flash" class="flash idle">請把組別 QR code 對準鏡頭</div>
   <div class="card">
    <div id="st-camwrap" class="cam mirror hide"><video id="st-video" playsinline muted></video><div class="frame"></div></div>
    <div class="row" style="margin-top:10px;justify-content:center">
     <button id="st-camon">📷 開啟相機掃 QR code</button>
     <button class="ghost hide" id="st-flip">切換前／後鏡頭</button>
    </div>
-   <div class="muted" style="text-align:center;margin-top:6px" id="st-hint">過關後，把組別 QR code 對準鏡頭就會自動登記</div>
+   <div class="pending" id="st-pending"></div>
   </div>
-  <div id="st-result"></div>
   <div class="card">
-   <h3>QR code 掃不到？手動輸入組別代碼</h3>
-   <div class="row"><input id="st-code" inputmode="numeric" autocomplete="off" placeholder="組別代碼">
-   <button id="st-codebtn">登記過關</button></div>
+   <div class="row"><input id="st-code" inputmode="numeric" autocomplete="off" placeholder="QR 掃不到？輸入組別代碼，例如 10101">
+   <button id="st-codebtn">登記</button></div>
   </div>
-  <div style="text-align:right"><button class="ghost" id="st-unset">解除本機關卡設定</button></div>
+  <div class="card"><h3>本機最近登記</h3><ul class="log" id="st-log"><li class="muted">還沒有紀錄</li></ul></div>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+   <span class="muted" id="st-name"></span>
+   <button class="ghost" id="st-unset">解除本機關卡設定</button></div>
  </div>
 </section>
 
 <!-- ======== 排行榜 ======== -->
-<section id="p-board" class="hide"><div class="legend" id="bd-legend"></div><div id="bd-list"></div></section>
+<section id="p-board" class="hide"><div class="bstat" id="bd-stat"></div><div class="bgrid" id="bd-list"></div></section>
 
 <!-- ======== 管理 ======== -->
 <section id="p-admin" class="hide">
@@ -129,9 +140,15 @@ body.board main{max-width:1400px}
    <div class="muted" style="margin-top:8px">各頁網址：<br>
     關卡 iPad：<b id="u-station"></b><br>排行榜：<b id="u-board"></b><br>查詢進度：<b id="u-lookup"></b></div>
   </div>
-  <div class="card" style="overflow-x:auto"><table id="ad-grid"></table></div>
+  <div class="card" id="ad-sum"></div>
+  <div class="card">
+   <h3>修改某一組的紀錄</h3>
+   <div class="row"><input id="ad-find" placeholder="輸入組別代碼或組名"><button id="ad-findbtn">找</button></div>
+   <div id="ad-one" style="margin-top:12px"></div>
+  </div>
+  <div class="card" style="overflow-x:auto"><h3>全部組別</h3><table id="ad-grid"></table></div>
   <div class="card"><button class="ghost" id="ad-reset">全部重置（清除所有過關紀錄）</button>
-   <div class="muted" style="margin-top:6px">過關紀錄存在 Google 試算表的「紀錄」分頁。重置不會影響關卡 iPad 的設定。</div></div>
+   <div class="muted" style="margin-top:6px">過關紀錄也會寫在 Google 試算表的「紀錄」分頁。重置不會影響關卡 iPad 的設定。</div></div>
  </div>
  <div id="qr"></div>
 </section>
@@ -144,6 +161,7 @@ const $=id=>document.getElementById(id);
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function store(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
 function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function normC(c){return String(c||'').replace(/[^0-9A-Za-z]/g,'').toUpperCase()}
 function fmt(t){if(!t)return'—';return new Date(t*1000).toTimeString().slice(0,5)}
 const BASE=location.origin+location.pathname;
 function link(page,g){const u=new URL(BASE);if(page)u.searchParams.set('page',page);if(g)u.searchParams.set('g',g);return u.toString()}
@@ -155,21 +173,27 @@ async function api(data){
 function netFail(){$('neterr').classList.remove('hide')}
 function setTitle(t){if(!t)return;$('title').textContent=t;document.title=t+(PAGE_NAME?'・'+PAGE_NAME:'')}
 
+// 排行榜表格：前 n 名＋自己那一組
+function rankTable(S,gi,n){
+ const R=S.ranking,top=R.slice(0,n),me=R.findIndex(x=>x.gi===gi);
+ const row=x=>`<tr class="${x.gi===gi?'me':''}"><td>${x.count?x.rank:'-'}</td><td>${esc(x.group)}</td><td>${x.count}</td></tr>`;
+ let h=top.map(row).join('');
+ if(me>=n){if(me>n)h+='<tr class="gap"><td colspan="3">⋮</td></tr>';h+=row(R[me])}
+ return `<table><tr><th>名次</th><th>組別</th><th>過關數</th></tr>${h}</table>`;
+}
 function progressHTML(S,gi){
  const r=S.ranking.find(x=>x.gi===gi);
  return `<div class="stats">
   <div class="card"><div class="muted">已闖過</div><div class="big">${r.count} <span style="font-size:22px">/ ${S.stations.length} 關</span></div></div>
   <div class="card"><div class="muted">全校排名</div><div class="big">${r.count?'第 '+r.rank+' 名':'-'}</div><div class="muted">共 ${S.groups.length} 組</div></div></div>
  <div class="card"><h3>${esc(r.group)} 的關卡</h3><div class="stations">${S.stations.map((n,i)=>{const d=r.cleared.includes(i);
-  return `<div class="st ${d?'done':''}"><div class="mark">${d?'✅':'⬜'}</div>${esc(n)}</div>`}).join('')}</div></div>
- <div class="card"><h3>全校排行榜</h3><table><tr><th>名次</th><th>組別</th><th>過關數</th></tr>${
-  S.ranking.map(x=>`<tr class="${x.gi===gi?'me':''}"><td>${x.count?x.rank:'-'}</td><td>${esc(x.group)}</td><td>${x.count}</td></tr>`).join('')}</table></div>`;
+  return `<div class="st ${d?'done':''}">${d?'✅':'⬜'} ${esc(n)}</div>`}).join('')}</div></div>
+ <div class="card"><h3>排行榜（前 10 名）</h3>${rankTable(S,gi,10)}</div>`;
 }
 
 const params=new URLSearchParams(location.search);
 let PAGE=params.get('page')||'lookup';
 const QS_G=params.get('g');
-// 關卡 iPad 用「相機」App 掃到 QR 開啟本頁時，自動轉去登記
 if(QS_G&&load('stationToken')&&PAGE==='lookup')PAGE='station';
 const PAGE_NAME={lookup:'查詢進度',station:'關卡 iPad',board:'即時排行榜',admin:'老師管理'}[PAGE]||'';
 if(!configured){$('cfg').classList.remove('hide')}
@@ -194,48 +218,86 @@ function initLookup(){
  $('lk-other').onclick=()=>{gi=null;store('myCode',null);history.replaceState(null,'',link());
   $('lk-view').classList.add('hide');$('lk-ask').classList.remove('hide');$('lk-code').value=''};
  const c=QS_G||load('myCode');if(c)go(c);else api({action:'state'}).catch(()=>{});
- setInterval(async()=>{if(gi!==null&&!document.hidden){try{const S=await api({action:'state'});$('lk-prog').innerHTML=progressHTML(S,gi)}catch(e){netFail()}}},10000);
+ setInterval(async()=>{if(gi!==null&&!document.hidden){try{const S=await api({action:'state'});$('lk-prog').innerHTML=progressHTML(S,gi)}catch(e){netFail()}}},20000);
 }
 
-/* ---------- 關卡 iPad ---------- */
+/* ---------- 關卡 iPad：刷了就走，背景排隊送出 ---------- */
 function initStation(){
- let token=load('stationToken'),busy=false,lastCode='',lastTime=0,names={};
- let stream=null,facing='user',timer=null;
+ let token=load('stationToken'),names={},stName='';
+ let queue=[];try{queue=JSON.parse(load('stQueue')||'[]')}catch(e){}
+ let log=[];try{log=JSON.parse(load('stLog')||'[]')}catch(e){}
+ const recent={};   // 同一張卡短時間內不重複
+ let stream=null,facing='user',running=false,lastScan=0,frame=0,sending=false,flashTimer=null;
  const video=$('st-video'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+ function saveQ(){store('stQueue',JSON.stringify(queue));store('stLog',JSON.stringify(log.slice(0,30)))}
+
  async function init(){
   if(token){try{const r=await api({action:'station_info',token});
-    if(r.ok){names=r.names||{};showRun(r.name);if(QS_G){history.replaceState(null,'',link('station'));scan(QS_G)}return}
-    token=null;store('stationToken',null);
-   }catch(e){showRun('');netFail();return}}
+    if(r.ok){names=r.names||{};store('stNames',JSON.stringify(names));showRun(r.name);if(QS_G){history.replaceState(null,'',link('station'));accept(QS_G)}pump();return}
+    token=null;['stationToken','stQueue','stLog','stNames','stName'].forEach(k=>store(k,null));queue=[];log=[];
+   }catch(e){try{names=JSON.parse(load('stNames')||'{}')}catch(_){}showRun(load('stName')||'');netFail();pump();return}}
   try{const S=await api({action:'state'});
    $('st-sel').innerHTML='<option value="">— 請選擇關卡 —</option>'+S.stations.map((s,i)=>`<option value="${i}">${esc(s)}</option>`).join('');
   }catch(e){netFail()}
   $('st-setup').classList.remove('hide');
  }
- function showRun(name){$('st-name').textContent=name;$('sub').textContent='關卡 iPad・'+name;
-  $('st-setup').classList.add('hide');$('st-run').classList.remove('hide')}
+ function showRun(name){stName=name;store('stName',name);$('st-name').textContent='本機關卡：'+name;$('sub').textContent='關卡 iPad・'+name;
+  $('st-setup').classList.add('hide');$('st-run').classList.remove('hide');renderLog()}
  $('st-setbtn').onclick=async()=>{$('st-setbtn').disabled=true;
   try{const r=await api({action:'station_setup',station:$('st-sel').value,password:$('st-pw').value});
    if(!r.ok){$('st-smsg').className='msg err';$('st-smsg').textContent=r.msg}
-   else{token=r.token;store('stationToken',token);names=r.names||{};showRun(r.name)}
+   else{token=r.token;store('stationToken',token);names=r.names||{};store('stNames',JSON.stringify(names));showRun(r.name)}
   }catch(e){netFail()}$('st-setbtn').disabled=false};
- async function scan(c,fromCam){c=String(c||'').trim();if(!c||busy)return;busy=true;$('st-code').value='';
-  if(fromCam)beep(660,.08);
-  const nm=names[c];
-  $('st-result').innerHTML=`<div class="msg info big">📷 ${nm?'讀到 '+esc(nm)+'，':''}登記中…</div>`;
-  window.scrollTo(0,$('st-result').offsetTop-80);
-  try{const r=await api({action:'scan',token,code:c});
-   if(r.reset){store('stationToken',null);location.replace(link('station'));return}
-   if(!r.ok){$('st-result').innerHTML=`<div class="msg err big">${esc(r.msg)}</div>`}
-   else{$('st-result').innerHTML=`<div class="msg ${r.new?'ok':'err'} big">${r.new?'🎉 ':''}${esc(r.msg)}</div>`+progressHTML(r.state,r.gi);
-    if(r.new)beep(988,.2)}
-  }catch(e){$('st-result').innerHTML='<div class="msg err big">連不上伺服器，請再掃一次</div>'}
-  busy=false;lastTime=Date.now();
+
+ function flash(cls,main,small){
+  $('st-flash').className='flash '+cls;$('st-flash').innerHTML=esc(main)+(small?`<small>${esc(small)}</small>`:'');
+  clearTimeout(flashTimer);flashTimer=setTimeout(()=>{$('st-flash').className='flash idle';$('st-flash').textContent='請把組別 QR code 對準鏡頭'},6000);
  }
- $('st-codebtn').onclick=()=>scan($('st-code').value);
- $('st-code').onkeydown=e=>{if(e.key==='Enter')scan($('st-code').value)};
- $('st-unset').onclick=()=>{if(!confirm('確定要解除這台 iPad 的關卡設定？'))return;store('stationToken',null);location.replace(link('station'))};
- // 相機掃描
+ // 讀到一張卡：立刻回應，放進排隊
+ function accept(code){
+  code=normC(code);if(!code)return;
+  const now=Date.now();
+  if(recent[code]&&now-recent[code]<10000)return;
+  recent[code]=now;
+  const nm=names[code];
+  if(!nm){flash('err','找不到這個代碼',code);beep(220,.3);return}
+  const prev=log.find(x=>x.code===code&&x.st!=='err');
+  if(prev){flash('dup',nm+' 已經登記過了',prev.st==='wait'?'剛剛已收到，正在傳送':'這一關之前就過關囉');beep(520,.12);return}
+  flash('ok',nm+' 收到！','✅ 可以前往下一關');beep(988,.15);
+  const item={id:now+'_'+code,code,name:nm,st:'wait',t:now};
+  queue.push(item);log.unshift(item);saveQ();renderLog();pump();
+ }
+ function renderLog(){
+  $('st-log').innerHTML=log.length?log.slice(0,12).map(x=>{
+   const s={wait:['wait','⏳ 傳送中'],ok:['ok','✅ 已登記'+(x.info?'・'+x.info:'')],dup:['dup','↩︎ 之前已過關'],err:['err','⚠ '+(x.msg||'失敗')]}[x.st];
+   return `<li><span>${new Date(x.t).toTimeString().slice(0,5)}　<b>${esc(x.name)}</b></span><span class="s ${s[0]}">${esc(s[1])}</span></li>`}).join(''):'<li class="muted">還沒有紀錄</li>';
+  $('st-pending').textContent=queue.length?`還有 ${queue.length} 筆等待傳送（會自動重試，不用重刷）`:'';
+ }
+ // 背景依序送出
+ async function pump(){
+  if(sending||!queue.length||!token)return;sending=true;
+  while(queue.length){
+   const it=queue[0];
+   try{const r=await api({action:'scan',token,code:it.code});
+    if(r.reset){store('stationToken',null);location.replace(link('station'));return}
+    const L=log.find(x=>x.id===it.id)||it;
+    if(r.ok){L.st=r.new?'ok':'dup';L.info=`共 ${r.count} 關・第 ${r.rank} 名`}
+    else if(r.retry){throw new Error('retry')}
+    else{L.st='err';L.msg=r.msg}
+    queue.shift();saveQ();renderLog();
+   }catch(e){netFail();renderLog();await new Promise(res=>setTimeout(res,3000))}
+  }
+  sending=false;
+ }
+ setInterval(pump,5000);
+ window.addEventListener('online',pump);
+ $('st-codebtn').onclick=()=>{const c=$('st-code').value;$('st-code').value='';delete recent[normC(c)];accept(c)};
+ $('st-code').onkeydown=e=>{if(e.key==='Enter')$('st-codebtn').click()};
+ $('st-unset').onclick=()=>{if(queue.length&&!confirm(`還有 ${queue.length} 筆沒送出，解除後會遺失。確定嗎？`))return;
+  if(!confirm('確定要解除這台 iPad 的關卡設定？'))return;
+  ['stationToken','stQueue','stLog','stNames','stName'].forEach(k=>store(k,null));location.replace(link('station'))};
+
+ // 相機
  async function startCam(){
   if(typeof jsQR==='undefined'){alert('QR 掃描工具載入失敗，請確認網路後重新整理。');return}
   stopCam();
@@ -246,30 +308,22 @@ function initStation(){
   $('st-flip').classList.remove('hide');$('st-camon').textContent='重新開啟相機';
   try{const t=stream.getVideoTracks()[0],c=t.getCapabilities&&t.getCapabilities();
    if(c&&c.focusMode&&c.focusMode.includes('continuous'))t.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(()=>{})}catch(e){}
-  running=true;frame=0;requestAnimationFrame(loop);
+  running=true;requestAnimationFrame(loop);
  }
- let running=false,lastScan=0,frame=0;
  function stopCam(){running=false;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null}
- function loop(ts){
-  if(!running)return;
-  if(ts-lastScan>=90){lastScan=ts;try{tick()}catch(e){}}
-  requestAnimationFrame(loop);
- }
- // 輪流辨識：畫面中央放大（卡片拿遠也讀得到）與整個畫面（卡片拿很近）
+ function loop(ts){if(!running)return;if(ts-lastScan>=90){lastScan=ts;try{tick()}catch(e){}}requestAnimationFrame(loop)}
  function tick(){
-  if(busy||video.readyState<2||!video.videoWidth)return;
+  if(video.readyState<2||!video.videoWidth)return;
   const vw=video.videoWidth,vh=video.videoHeight;
   let sx=0,sy=0,sw=vw,sh=vh,w=480;
-  if(frame++%3!==2){const side=Math.min(vw,vh)*0.75;sx=(vw-side)/2;sy=(vh-side)/2;sw=sh=side;w=560}
+  if(frame++%3!==2){const side=Math.min(vw,vh)*0.8;sx=(vw-side)/2;sy=(vh-side)/2;sw=sh=side;w=560}
   const h=Math.round(sh*w/sw);
   canvas.width=w;canvas.height=h;ctx.drawImage(video,sx,sy,sw,sh,0,0,w,h);
   const q=jsQR(ctx.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'});
   if(!q||!q.data)return;
   let code=q.data.trim();
   try{const u=new URL(code);code=u.searchParams.get('g')||''}catch(e){}
-  if(!code)return;
-  if(code===lastCode&&Date.now()-lastTime<8000)return;   // 同一張卡 8 秒內不重複登記
-  lastCode=code;scan(code,true);
+  if(code)accept(code);
  }
  $('st-camon').onclick=()=>{beep(1,.01);startCam()};
  $('st-flip').onclick=()=>{facing=facing==='user'?'environment':'user';startCam()};
@@ -280,25 +334,26 @@ function initStation(){
  init();
 }
 
-/* ---------- 排行榜 ---------- */
+/* ---------- 排行榜（前 30 名，兩欄） ---------- */
 function initBoard(){
  document.body.classList.add('board');
  async function tick(){try{const S=await api({action:'state'});
   $('title').textContent=S.title+' ・ 即時排行榜';
-  $('bd-legend').textContent=S.stations.map((s,i)=>(i+1)+'＝'+s).join('　');
-  $('bd-list').innerHTML=S.ranking.map(x=>{
+  const R=S.ranking,started=R.filter(x=>x.count).length,full=R.filter(x=>x.count===S.stations.length).length;
+  const total=R.reduce((a,x)=>a+x.count,0);
+  $('bd-stat').innerHTML=`<span>共 <b>${S.groups.length}</b> 組・<b>${S.stations.length}</b> 關</span><span>已出發 <b>${started}</b> 組</span><span>全部破關 <b>${full}</b> 組</span><span>累計過關 <b>${total}</b> 次</span>`;
+  $('bd-list').innerHTML=R.slice(0,30).map(x=>{
    const medal=x.count?({1:'🥇',2:'🥈',3:'🥉'}[x.rank]||x.rank):'-';
    const cls=x.count&&x.rank<=3?'top'+x.rank:'';
    return `<div class="r ${cls}"><div class="rk">${medal}</div><div class="g">${esc(x.group)}</div>
-   <div class="dots">${S.stations.map((s,i)=>`<div class="dot ${x.cleared.includes(i)?'on':''}">${i+1}</div>`).join('')}</div>
-   <div class="n">${x.count}<span style="font-size:18px">/${S.stations.length}</span></div></div>`}).join('');
+   <div class="n">${x.count}<span style="font-size:16px">/${S.stations.length}</span></div></div>`}).join('');
  }catch(e){netFail()}}
- tick();setInterval(tick,6000);
+ tick();setInterval(tick,10000);
 }
 
 /* ---------- 管理 ---------- */
 function initAdmin(){
- let P='',S=null;
+ let P='',S=null,sel=null;
  $('u-station').textContent=link('station');$('u-board').textContent=link('board');$('u-lookup').textContent=link();
  $('ad-enter').onclick=async()=>{P=$('ad-pass').value;
   try{const r=await api({action:'admin',sub:'none',password:P});
@@ -307,27 +362,53 @@ function initAdmin(){
   }catch(e){netFail()}};
  $('ad-pass').onkeydown=e=>{if(e.key==='Enter')$('ad-enter').click()};
  function render(){if(!S)return;
-  const byG=Object.fromEntries(S.ranking.map(x=>[x.gi,x]));
-  $('ad-grid').innerHTML='<tr><th>組別</th>'+S.stations.map(s=>`<th style="font-size:13px">${esc(s)}</th>`).join('')+'<th>總數</th><th>名次</th><th>最後過關</th></tr>'+
-  S.groups.map((g,gi)=>{const x=byG[gi];return `<tr><td><b>${esc(g)}</b></td>`+S.stations.map((s,i)=>
-   `<td><button class="${x.cleared.includes(i)?'':'ghost'}" style="padding:6px 12px" data-g="${gi}" data-i="${i}">${x.cleared.includes(i)?'✓':'　'}</button></td>`).join('')+
-   `<td>${x.count}</td><td>${x.count?x.rank:'-'}</td><td>${fmt(x.last)}</td></tr>`}).join('');
-  document.querySelectorAll('#ad-grid button').forEach(b=>b.onclick=async()=>{b.disabled=true;
-   try{const r=await api({action:'admin',sub:'toggle',password:P,group:+b.dataset.g,station:+b.dataset.i});if(r.ok){S=r.state;render()}}catch(e){netFail()}});
+  const R=S.ranking,started=R.filter(x=>x.count).length,full=R.filter(x=>x.count===S.stations.length).length;
+  // 每一關的過關組數（看哪一關比較擁擠或卡住）
+  const per=S.stations.map((s,i)=>R.filter(x=>x.cleared.includes(i)).length);
+  $('ad-sum').innerHTML=`<h3>總覽</h3><div class="muted">共 ${S.groups.length} 組，已出發 ${started} 組，全部破關 ${full} 組</div>
+   <table style="margin-top:8px"><tr><th>關卡</th><th>已過關組數</th></tr>${S.stations.map((s,i)=>`<tr><td>${esc(s)}</td><td>${per[i]}</td></tr>`).join('')}</table>`;
+  $('ad-grid').innerHTML='<tr><th>名次</th><th>組別</th><th>過關數</th><th>最後過關</th><th></th></tr>'+
+   R.map(x=>`<tr><td>${x.count?x.rank:'-'}</td><td>${esc(x.group)}</td><td>${x.count}</td><td>${fmt(x.last)}</td><td><button class="ghost" style="padding:4px 10px" data-g="${x.gi}">修改</button></td></tr>`).join('');
+  document.querySelectorAll('#ad-grid button').forEach(b=>b.onclick=()=>{sel=+b.dataset.g;renderOne();$('ad-one').scrollIntoView({behavior:'smooth',block:'center'})});
+  renderOne();
  }
+ function renderOne(){
+  if(sel===null||!S){$('ad-one').innerHTML='';return}
+  const x=S.ranking.find(r=>r.gi===sel);
+  $('ad-one').innerHTML=`<div style="font-size:22px;font-weight:800;margin-bottom:8px">${esc(x.group)}　<span class="muted">共 ${x.count} 關・第 ${x.count?x.rank:'-'} 名</span></div>
+   <div class="muted" style="margin-bottom:6px">點一下關卡可以加上／取消過關</div>
+   <div class="stations">${S.stations.map((s,i)=>`<button class="${x.cleared.includes(i)?'':'ghost'}" style="text-align:left;white-space:normal" data-i="${i}">${x.cleared.includes(i)?'✅':'⬜'} ${esc(s)}</button>`).join('')}</div>`;
+  $('ad-one').querySelectorAll('button').forEach(b=>b.onclick=async()=>{b.disabled=true;
+   try{const r=await api({action:'admin',sub:'toggle',password:P,group:sel,station:+b.dataset.i});if(r.ok){S=r.state;render()}}catch(e){netFail()}});
+ }
+ $('ad-findbtn').onclick=async()=>{const q=$('ad-find').value.trim();if(!q||!S)return;
+  let gi=S.groups.findIndex(g=>g===q);
+  if(gi<0){try{const r=await api({action:'group',code:q});if(r.ok)gi=r.gi}catch(e){}}
+  if(gi<0)gi=S.groups.findIndex(g=>g.includes(q));
+  if(gi<0){$('ad-one').innerHTML='<div class="msg err">找不到這一組</div>';return}
+  sel=gi;renderOne()};
+ $('ad-find').onkeydown=e=>{if(e.key==='Enter')$('ad-findbtn').click()};
  $('ad-reset').onclick=async()=>{if(!confirm('確定要清除所有組別的闖關紀錄嗎？'))return;
-  try{const r=await api({action:'admin',sub:'reset',password:P});if(r.ok){S=r.state;render()}}catch(e){netFail()}};
+  if(!confirm('真的要全部清除嗎？這個動作無法復原。'))return;
+  try{const r=await api({action:'admin',sub:'reset',password:P});if(r.ok){S=r.state;sel=null;render()}}catch(e){netFail()}};
  $('ad-print').onclick=async()=>{
   if(typeof QRCode==='undefined'){alert('QR code 工具載入失敗，請確認網路後重新整理。');return}
   const r=await api({action:'admin',sub:'codes',password:P});
   const box=$('qr');box.innerHTML='';
-  r.codes.forEach(g=>{const d=document.createElement('div');d.className='qc';
-   d.innerHTML=`<div class="t">${esc(S.title)}</div><div class="nm">${esc(g.name)}</div><div class="q"></div><div class="c">代碼 ${esc(g.code)}</div>`;
-   box.appendChild(d);
-   new QRCode(d.querySelector('.q'),{text:link(null,g.code),width:210,height:210,correctLevel:QRCode.CorrectLevel.L})});
-  setTimeout(()=>window.print(),400);
+  // 依班級分頁：每個班一頁（8 組）
+  const byClass={};r.codes.forEach(g=>{const k=String(g.code).split('-')[0];(byClass[k]=byClass[k]||[]).push(g)});
+  Object.keys(byClass).forEach(k=>{
+   const pg=document.createElement('div');pg.className='qpage';
+   pg.innerHTML=`<div class="qh">${esc(S.title)}　${esc(k)} 班</div><div class="qgrid"></div>`;
+   box.appendChild(pg);
+   byClass[k].forEach(g=>{const d=document.createElement('div');d.className='qc';
+    d.innerHTML=`<div class="nm">${esc(g.name)}</div><div class="q"></div><div class="c">代碼 ${esc(g.code)}</div>`;
+    pg.querySelector('.qgrid').appendChild(d);
+    new QRCode(d.querySelector('.q'),{text:link(null,g.code),width:180,height:180,correctLevel:QRCode.CorrectLevel.L})});
+  });
+  setTimeout(()=>window.print(),1500);
  };
- setInterval(async()=>{if(P&&!document.hidden){try{S=await api({action:'state'});render()}catch(e){}}},10000);
+ setInterval(async()=>{if(P&&!document.hidden){try{S=await api({action:'state'});render()}catch(e){}}},30000);
 }
 </script>
 </body>
