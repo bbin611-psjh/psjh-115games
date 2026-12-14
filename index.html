@@ -62,14 +62,16 @@ body.board main{max-width:1600px}
 .bstat b{color:#ffb066;font-size:26px}
 /* QR 列印 */
 #qr{display:none}
-.qpage{height:272mm;display:flex;flex-direction:column;overflow:hidden;page-break-after:always;break-after:page}
+.qpage{page-break-after:always;break-after:page}
 .qpage:last-child{page-break-after:auto;break-after:auto}
-.qh{font-size:20px;font-weight:800;text-align:center;margin:0 0 6px}
-.qgrid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr)}
-.qc{border:1px dashed #aaa;padding:6px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.qc .nm{font-size:24px;font-weight:900;margin:2px 0}
-.qc .q{display:inline-block;margin:2px auto}.qc .c{font-size:15px;letter-spacing:1px}
-@page{size:A4;margin:10mm}
+.qh{font-size:16pt;font-weight:800;text-align:center;margin:0 0 3mm}
+.qgrid{display:grid;grid-template-columns:1fr 1fr}
+.qc{border:1px dashed #aaa;padding:2mm;text-align:center;break-inside:avoid;page-break-inside:avoid}
+.qc .nm{font-size:18pt;font-weight:900;line-height:1.2}
+.qc .q{display:block;width:40mm;height:40mm;margin:1.5mm auto}
+.qc .q img,.qc .q canvas{width:40mm!important;height:40mm!important;display:block}
+.qc .c{font-size:11pt;letter-spacing:1px}
+@page{size:A4;margin:12mm}
 @media print{header,.noprint{display:none!important}#qr{display:block!important}body{background:#fff}main{padding:0;max-width:none}}
 </style>
 </head>
@@ -404,7 +406,7 @@ function initAdmin(){
    byClass[k].forEach(g=>{const d=document.createElement('div');d.className='qc';
     d.innerHTML=`<div class="nm">${esc(g.name)}</div><div class="q"></div><div class="c">代碼 ${esc(g.code)}</div>`;
     pg.querySelector('.qgrid').appendChild(d);
-    new QRCode(d.querySelector('.q'),{text:link(null,g.code),width:180,height:180,correctLevel:QRCode.CorrectLevel.L})});
+    new QRCode(d.querySelector('.q'),{text:link(null,g.code),width:300,height:300,correctLevel:QRCode.CorrectLevel.L})});
   });
   setTimeout(()=>window.print(),1500);
  };
